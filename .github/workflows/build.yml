@@ -13,18 +13,17 @@ jobs:
       - name: Unzip Source
         run: |
           Expand-Archive -Path quran.zip -DestinationPath . -Force
-          dir
-
+          
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-        node-version: '16'
+          node-version: '16'
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Install electron-builder
-        run: npm install electron-builder --save-dev
+      - name: Install Dependencies
+        run: |
+          npm install
+          npm install electron@11.5.0 --save-dev
+          npm install electron-builder --save-dev
 
       - name: Build EXE
         run: npx electron-builder --win --publish never
